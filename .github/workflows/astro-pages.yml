@@ -45,7 +45,7 @@ jobs:
           ref: ${{ inputs.revision || github.sha }}
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
       - name: Identify the approved source
         run: echo "PUBLICATION_REVISION=$(git rev-parse HEAD)" >> "$GITHUB_ENV"

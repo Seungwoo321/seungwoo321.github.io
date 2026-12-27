@@ -2,8 +2,12 @@
 
 A custom, Korean-language Astro blog. Markdown in `_posts/` is the content source.
 
+Use Node.js 26 LTS with npm. Development, Pages and generated publication calendars use the version in `.nvmrc`. The browser tests use installed Google Chrome. Keep TypeScript on the latest supported release for `@astrojs/check` (currently 6.x).
+
 ```sh
-npm install
+nvm install
+nvm use
+npm ci
 npm start -- --host 127.0.0.1 --port 4321
 npm run check
 npm run build

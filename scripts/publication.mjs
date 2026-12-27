@@ -65,7 +65,7 @@ jobs:
           ref: '${plan.revision}'
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .nvmrc
       - run: node scripts/publication.mjs finish
         env:
           GH_TOKEN: \${{ github.token }}

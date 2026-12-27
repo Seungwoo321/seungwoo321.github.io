@@ -36,10 +36,11 @@ test('Mermaid follows theme changes and ordinary pages do not load its renderer'
   await page.goto(diagrams[0].url);
   const diagram = page.locator('.mermaid-diagram > svg').first();
   await expect(diagram).toBeVisible();
-  const light = await diagram.locator('style').textContent();
+  const stroke = () => diagram.locator('path').first().evaluate(path => getComputedStyle(path).stroke);
+  const light = await stroke();
   await page.getByRole('button', { name: '어두운 테마로 변경' }).click();
-  await expect.poll(() => diagram.locator('style').textContent()).not.toBe(light);
+  await expect.poll(stroke).not.toBe(light);
   await expect(diagram).toBeVisible();
   await page.getByRole('button', { name: '밝은 테마로 변경' }).click();
-  await expect.poll(() => diagram.locator('style').textContent()).toBe(light);
+  await expect.poll(stroke).toBe(light);
 });

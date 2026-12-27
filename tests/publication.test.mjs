@@ -6,6 +6,14 @@ import { readFileSync } from 'node:fs';
 import { validatePlan, cronDates, releaseDecision, calendarWorkflow, calendarFile, main } from '../scripts/publication.mjs';
 const revision='a'.repeat(40);
 
+test('Pages and scheduled publication use the development Node version',()=>{
+  const pages=readFileSync(new URL('../.github/workflows/astro-pages.yml',import.meta.url),'utf8');
+  const calendar=calendarWorkflow({revision,futureDates:['2030-01-01T00:00:00Z']});
+  for(const workflow of [pages,calendar]) {
+    assert.match(workflow,/actions\/setup-node@\S+\s+with:\s+node-version-file: \.nvmrc\s/);
+  }
+});
+
 test('Pages artifact includes the hidden well-known publication metadata',()=>{
   const workflow=readFileSync(new URL('../.github/workflows/astro-pages.yml',import.meta.url),'utf8');
   const upload=workflow.slice(workflow.indexOf('- uses: actions/upload-pages-artifact@'));
