@@ -8,6 +8,7 @@ const posts = defineCollection({
     permalink: z.string().optional(), series: z.string().optional(),
     tags: z.union([z.array(z.string()), z.string()]).default([]).transform(v => typeof v === 'string' ? [v] : v),
     categories: z.union([z.array(z.string()), z.string()]).default([]).transform(v => typeof v === 'string' ? [v] : v),
+    design: z.enum(['recap']).optional(), image: z.string().optional(),
     description: z.string().optional(), excerpt: z.string().optional(),
   }),
 });

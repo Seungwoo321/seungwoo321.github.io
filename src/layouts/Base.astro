@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { posts, postUrl, summary } from '../lib/posts';
-const { title = 'DEV LOG — 시도하고, 만들고, 기록합니다', description = 'Seungwoo321의 개발 일기. 직접 만들며 겪은 시행착오와 기술 선택의 과정을 기록합니다.' } = Astro.props;
+const { title = 'DEV LOG — 시도하고, 만들고, 기록합니다', description = 'Seungwoo321의 개발 일기. 직접 만들며 겪은 시행착오와 기술 선택의 과정을 기록합니다.' , image } = Astro.props;
 const all = await posts();
 const searchIndex = all.map(p => ({title:p.data.title,url:postUrl(p),summary:summary(p),tags:p.data.tags.join(' ')}));
 const path = Astro.url.pathname;
@@ -16,7 +16,7 @@ const canonical = new URL(path.replace(/\.html\/$/, '.html'), Astro.site);
   <meta name="google-adsense-account" content="ca-pub-7701657858733816" />
   <link rel="apple-touch-icon" href="/assets/favicons/apple-icon-180x180.png" />
   <title>{title}</title><meta name="description" content={description} /><link rel="canonical" href={canonical} />
-  <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:type" content="website" /><meta property="og:url" content={canonical} />
+  <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:type" content="website" /><meta property="og:url" content={canonical} />{image && <meta property="og:image" content={new URL(image, Astro.site)} />}
   <meta name="theme-color" content="#fcfcfd" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="alternate" type="application/rss+xml" title="DEV LOG" href="/feed.xml" />
   <script is:inline>try{document.documentElement.dataset.theme=localStorage.getItem('devlog-theme')||'light'}catch{}</script>
   {import.meta.env.PROD && <script is:inline>

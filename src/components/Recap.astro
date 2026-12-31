@@ -1,0 +1,51 @@
+---
+import '../styles/recap.css';
+import type { MarkdownHeading } from 'astro';
+import { dateLabel, type Post } from '../lib/posts';
+interface Props { post: Post; headings: MarkdownHeading[] }
+const { post, headings } = Astro.props;
+// 월별 제목은 본문의 첫 열두 개 h2, 그림은 대표 이미지와 같은 폴더의 01~12.webp를 쓴다.
+const folder = post.data.image!.replace(/[^/]+$/, '');
+const months = headings.filter(h => h.depth === 2).slice(0, 12).map((h, i) => ({ n: i + 1, title: h.text, src: `${folder}${String(i + 1).padStart(2, '0')}.webp` }));
+---
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=Jua&display=swap" rel="stylesheet" />
+<article class="recap">
+  <nav class="months" aria-label="월 이동">{months.map(m => <a href={`#m${m.n}`} aria-label={`${m.n}월`}>{m.n}</a>)}</nav>
+  <slot />
+  <section class="sheet" aria-label="한눈에 보는 열두 달">
+    <h2>한눈에 보는 열두 달</h2>
+    <ul>{months.map(m => <li><a href={`#m${m.n}`}><img src={m.src} width="1254" height="1254" loading="lazy" alt="" /><span><b>{m.n}월</b> {m.title}</span></a></li>)}</ul>
+    <p class="about"><span>Seungwoo321</span><time datetime={post.data.date.toISOString()}>{dateLabel(post.data.date)}</time><a href="/archive/">다른 기록 둘러보기</a></p>
+  </section>
+</article>
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.months a')];
+  const seen = new IntersectionObserver(entries => entries.forEach(entry => {
+    const link = links.find(a => a.hash === `#${entry.target.id}`);
+    if (entry.isIntersecting) link?.setAttribute('aria-current', 'true'); else link?.removeAttribute('aria-current');
+  }), { rootMargin: '-50% 0px -50% 0px' });
+  document.querySelectorAll('.recap .month').forEach(section => seen.observe(section));
+
+  // 따라 할 수 있도록 넣은 프롬프트에 복사 버튼을 붙인다. 스크립트가 없어도 본문은 그대로 선택할 수 있다.
+  document.querySelectorAll<HTMLPreElement>('.recap .prompt pre').forEach(pre => {
+    const box = document.createElement('div');
+    const button = document.createElement('button');
+    box.className = 'copy';
+    button.type = 'button';
+    button.textContent = '프롬프트 복사';
+    button.setAttribute('aria-live', 'polite');
+    pre.tabIndex = 0;
+    pre.replaceWith(box);
+    box.append(button, pre);
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.innerText.trim());
+        button.textContent = '복사했습니다';
+      } catch {
+        getSelection()?.selectAllChildren(pre);
+        button.textContent = '선택했습니다. 직접 복사해 주세요';
+      }
+      setTimeout(() => { button.textContent = '프롬프트 복사'; }, 2500);
+    });
+  });
+</script>

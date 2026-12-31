@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "dev:future": "SHOW_FUTURE=1 astro dev",
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",

@@ -1,0 +1,37 @@
+/* 연말 결산처럼 화면 전체를 쓰는 글(frontmatter design: recap) 전용. 모든 규칙은 .recap 안에만 적용한다. */
+.recap{
+font:400 1.0625rem/1.85 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word;background:#1B2342;color:#F6F0E2;
+& h1,& h2,& .num,& .months a,& .sheet b{font-family:Jua,"Apple SD Gothic Neo",sans-serif;font-weight:400;letter-spacing:0}
+& h1,& h2{line-height:1.22;text-wrap:balance;word-break:keep-all}
+& figure{margin:0}
+& img{display:block;width:100%;height:auto}
+& :focus-visible{outline:3px solid #F3B53A;outline-offset:4px;border-radius:4px}
+& .month,& .wide{scroll-margin-top:-50px}
+& .about{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:3rem;font-size:.95rem}
+& .about a{text-decoration:underline;text-underline-offset:4px}
+.wide{position:relative;min-height:min(100svh,62vw);display:flex;align-items:flex-start;background:#1B2342 center/cover no-repeat}
+.wide>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:0 50%}#end.wide>img{object-position:40% 50%}#end.wide::after{background:linear-gradient(115deg,rgba(20,26,54,.7) 0,rgba(20,26,54,.35) 32%,rgba(20,26,54,0) 50%)}
+.wide::after{content:"";position:absolute;inset:0;background:linear-gradient(165deg,rgba(20,26,54,.72) 0,rgba(20,26,54,.45) 34%,rgba(20,26,54,0) 58%)}
+.wide>div{position:relative;z-index:1;width:min(33rem,31vw);margin:clamp(2rem,7vh,6rem) 0 3rem clamp(1.5rem,4vw,5rem)}
+h1{font-size:clamp(2.5rem,5.4vw,5rem)}#end.wide>div{width:min(36rem,44vw)}.wide h2{font-size:clamp(2rem,3.8vw,3.4rem)}.wide p{margin-top:1.3rem}
+.months{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:clamp(0px,.7vw,10px);padding:6px;background:#1B2342}
+.months a{min-width:0;flex:0 1 44px;text-align:center;line-height:36px;text-decoration:none;border-radius:18px;color:#F6F0E2}.months a:hover{background:#3A4470}.months a[aria-current]{background:#F3B53A;color:#2A2140}
+.month{background:var(--bg);color:var(--ink);display:grid;grid-template-columns:min(calc(100svh - 48px),56vw) minmax(0,1fr);align-items:center}
+.month figure img{aspect-ratio:1;object-fit:cover}
+.month:nth-of-type(odd) figure{order:2}.month:nth-of-type(odd){grid-template-columns:minmax(0,1fr) min(calc(100svh - 48px),56vw)}
+.words{padding:3rem clamp(1.5rem,5vw,5rem);max-width:42rem}.month:nth-of-type(odd) .words{justify-self:end}
+.num{font-size:clamp(4rem,9vw,8.5rem);line-height:1}.month h2{font-size:clamp(1.65rem,2.7vw,2.6rem);margin:.5rem 0 .9rem}
+.stuck{margin-bottom:1rem;padding-bottom:1rem;border-bottom:2px dotted currentColor}.stuck b{font-weight:600;margin-left:.5rem}
+.tag{display:inline-block;margin-top:1.6rem;padding:.75rem 1.2rem .75rem 2.3rem;background:#F3B53A;color:#2A2140;font-weight:600;line-height:1.55;clip-path:polygon(1.3rem 0,100% 0,100% 100%,1.3rem 100%,0 50%)}
+.month[id="m5"] .tag,.month[id="m8"] .tag,.month[id="m10"] .tag{background:#FFF6DC}
+.post{margin-top:1.3rem;font-size:.97rem}.post a{margin-left:.35rem;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.sheet{background:#EDE6F0;color:#2A2140;padding:clamp(3rem,7vw,6rem) clamp(1rem,5vw,5rem)}.sheet h2{font-size:clamp(2rem,3.8vw,3.4rem);margin-bottom:2rem}
+.sheet ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.8rem,2vw,1.8rem)}.sheet a{text-decoration:none;display:block}.sheet a:hover span{text-decoration:underline;text-underline-offset:4px}
+.sheet img{border-radius:10px}.sheet span{display:block;margin-top:.6rem;line-height:1.5;font-size:.97rem}.sheet b{font-size:1.25rem;margin-right:.2rem}
+.prompt{background:#F6F0E2;color:#2A2140;padding:clamp(3rem,7vw,6rem) clamp(1rem,5vw,5rem)}.prompt>*{max-width:52rem;margin-inline:auto}.prompt h2{font-size:clamp(2rem,3.8vw,3.4rem);margin-bottom:1.2rem}
+.prompt p{margin-bottom:1.1rem}.copy{position:relative;margin-top:2rem}.copy pre{margin:0;max-height:32rem;overflow:auto;padding:4rem 1.5rem 1.5rem;border-radius:12px;background:#1B2342!important;color:#F6F0E2!important;font:400 .92rem/1.75 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;white-space:pre-wrap}.copy pre code,.copy pre span{font:inherit;color:inherit!important;background:none;white-space:inherit}
+.copy button{position:absolute;top:.8rem;right:1.1rem;min-height:44px;padding:0 1.1rem;border:0;border-radius:22px;background:#F3B53A;color:#2A2140;font:600 .95rem "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;cursor:pointer}
+@media(max-width:820px){.wide{display:block;min-height:0}.wide>img{position:static;height:auto;aspect-ratio:4/3;object-position:72% 50%}#end.wide>img{object-position:52% 50%}.wide::after{display:none}.wide>div,#end.wide>div{width:auto;margin:0;padding:2rem 1.4rem 3rem}
+.month,.month:nth-of-type(odd){display:block}.words{padding:1.6rem 1.4rem 3.6rem}.num{font-size:3.6rem}.sheet ul{grid-template-columns:1fr 1fr}.months a{font-size:.95rem}}
+}
+@media(prefers-reduced-motion:reduce){html:has(.recap){scroll-behavior:auto}}
