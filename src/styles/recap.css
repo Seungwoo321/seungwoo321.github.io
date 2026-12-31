@@ -24,6 +24,7 @@ h1{font-size:clamp(2.5rem,5.4vw,5rem)}#end.wide>div{width:min(36rem,44vw)}.wide 
 .stuck{margin-bottom:1rem;padding-bottom:1rem;border-bottom:2px dotted currentColor}.stuck b{font-weight:600;margin-left:.5rem}
 .tag{display:inline-block;margin-top:1.6rem;padding:.75rem 1.2rem .75rem 2.3rem;background:#F3B53A;color:#2A2140;font-weight:600;line-height:1.55;clip-path:polygon(1.3rem 0,100% 0,100% 100%,1.3rem 100%,0 50%)}
 .month[id="m5"] .tag,.month[id="m8"] .tag,.month[id="m10"] .tag{background:#FFF6DC}
+.words p:not([class]) a{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 .post{margin-top:1.3rem;font-size:.97rem}.post a{margin-left:.35rem;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 .sheet{background:#EDE6F0;color:#2A2140;padding:clamp(3rem,7vw,6rem) clamp(1rem,5vw,5rem)}.sheet h2{font-size:clamp(2rem,3.8vw,3.4rem);margin-bottom:2rem}
 .sheet ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.8rem,2vw,1.8rem)}.sheet a{text-decoration:none;display:block}.sheet a:hover span{text-decoration:underline;text-underline-offset:4px}
